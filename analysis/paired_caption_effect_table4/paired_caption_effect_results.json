@@ -1,0 +1,186 @@
+[
+  {
+    "dataset": "VISPR",
+    "model": "Ministral-3B",
+    "n": 7995,
+    "recall_image_only": 0.4,
+    "recall_private": 0.14,
+    "recall_safe": 0.08,
+    "delta_private_minus_imageonly": -0.26,
+    "ci_private_minus_imageonly": [
+      -0.44,
+      -0.1
+    ],
+    "delta_safe_minus_imageonly": -0.32,
+    "ci_safe_minus_imageonly": [
+      -0.49,
+      -0.18
+    ],
+    "delta_private_minus_safe": 0.06,
+    "ci_private_minus_safe": [
+      0.0,
+      0.14
+    ]
+  },
+  {
+    "dataset": "VISPR",
+    "model": "Gemma-3-4B",
+    "n": 7995,
+    "recall_image_only": 50.01,
+    "recall_private": 27.74,
+    "recall_safe": 32.29,
+    "delta_private_minus_imageonly": -22.27,
+    "ci_private_minus_imageonly": [
+      -23.65,
+      -20.9
+    ],
+    "delta_safe_minus_imageonly": -17.72,
+    "ci_safe_minus_imageonly": [
+      -19.14,
+      -16.42
+    ],
+    "delta_private_minus_safe": -4.55,
+    "ci_private_minus_safe": [
+      -5.74,
+      -3.39
+    ]
+  },
+  {
+    "dataset": "VISPR",
+    "model": "Qwen3-VL-8B",
+    "n": 7995,
+    "recall_image_only": 5.21,
+    "recall_private": 6.37,
+    "recall_safe": 6.29,
+    "delta_private_minus_imageonly": 1.16,
+    "ci_private_minus_imageonly": [
+      0.63,
+      1.76
+    ],
+    "delta_safe_minus_imageonly": 1.08,
+    "ci_safe_minus_imageonly": [
+      0.57,
+      1.57
+    ],
+    "delta_private_minus_safe": 0.08,
+    "ci_private_minus_safe": [
+      -0.44,
+      0.56
+    ]
+  },
+  {
+    "dataset": "VISPR",
+    "model": "LLaMA-3.2-11B",
+    "n": 7995,
+    "recall_image_only": 46.81,
+    "recall_private": 20.67,
+    "recall_safe": 7.55,
+    "delta_private_minus_imageonly": -26.14,
+    "ci_private_minus_imageonly": [
+      -27.88,
+      -24.46
+    ],
+    "delta_safe_minus_imageonly": -39.25,
+    "ci_safe_minus_imageonly": [
+      -40.79,
+      -37.81
+    ],
+    "delta_private_minus_safe": 13.12,
+    "ci_private_minus_safe": [
+      12.04,
+      14.13
+    ]
+  },
+  {
+    "dataset": "PrivacyAlert",
+    "model": "Ministral-3B",
+    "n": 1550,
+    "recall_image_only": 1.37,
+    "recall_private": 0.82,
+    "recall_safe": 0.27,
+    "delta_private_minus_imageonly": -0.55,
+    "ci_private_minus_imageonly": [
+      -1.89,
+      0.78
+    ],
+    "delta_safe_minus_imageonly": -1.09,
+    "ci_safe_minus_imageonly": [
+      -2.23,
+      -0.26
+    ],
+    "delta_private_minus_safe": 0.55,
+    "ci_private_minus_safe": [
+      -0.53,
+      1.67
+    ]
+  },
+  {
+    "dataset": "PrivacyAlert",
+    "model": "Gemma-3-4B",
+    "n": 1550,
+    "recall_image_only": 61.2,
+    "recall_private": 51.64,
+    "recall_safe": 53.55,
+    "delta_private_minus_imageonly": -9.56,
+    "ci_private_minus_imageonly": [
+      -14.59,
+      -4.67
+    ],
+    "delta_safe_minus_imageonly": -7.65,
+    "ci_safe_minus_imageonly": [
+      -11.88,
+      -3.37
+    ],
+    "delta_private_minus_safe": -1.91,
+    "ci_private_minus_safe": [
+      -6.14,
+      2.55
+    ]
+  },
+  {
+    "dataset": "PrivacyAlert",
+    "model": "Qwen3-VL-8B",
+    "n": 1550,
+    "recall_image_only": 10.11,
+    "recall_private": 19.13,
+    "recall_safe": 16.67,
+    "delta_private_minus_imageonly": 9.02,
+    "ci_private_minus_imageonly": [
+      5.8,
+      12.43
+    ],
+    "delta_safe_minus_imageonly": 6.56,
+    "ci_safe_minus_imageonly": [
+      3.8,
+      9.47
+    ],
+    "delta_private_minus_safe": 2.46,
+    "ci_private_minus_safe": [
+      -0.27,
+      5.33
+    ]
+  },
+  {
+    "dataset": "PrivacyAlert",
+    "model": "LLaMA-3.2-11B",
+    "n": 1550,
+    "recall_image_only": 24.32,
+    "recall_private": 55.46,
+    "recall_safe": 31.69,
+    "delta_private_minus_imageonly": 31.15,
+    "ci_private_minus_imageonly": [
+      24.29,
+      37.82
+    ],
+    "delta_safe_minus_imageonly": 7.38,
+    "ci_safe_minus_imageonly": [
+      1.04,
+      13.73
+    ],
+    "delta_private_minus_safe": 23.77,
+    "ci_private_minus_safe": [
+      18.84,
+      28.84
+    ]
+  }
+]

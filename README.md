@@ -53,8 +53,10 @@ for where the source images come from and where working data currently lives.
 ├── scripts/
 │   └── dataset_stats/          # compute label distributions + cross-model metrics from result JSON
 ├── analysis/
-│   └── caption_effect_evaluation/  # controlled re-evaluation: does adding a caption help
-│                                    # or hurt recovery of image-grounded privacy labels?
+│   ├── caption_effect_evaluation/  # broad controlled re-evaluation (T1-T3, all datasets,
+│   │                                # Macro F1, per-model temperature selection)
+│   └── paired_caption_effect_table4/  # paper-exact Table 4: T1 only, VISPR+PrivacyAlert,
+│                                        # Private-class recall, fixed T=0.1, paired bootstrap CIs
 ├── docs/
 │   ├── dataset_stats.md        # benchmark summary tables
 │   └── data_sources.md         # where the source datasets and working data live
