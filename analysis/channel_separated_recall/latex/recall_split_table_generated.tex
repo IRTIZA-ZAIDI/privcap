@@ -1,0 +1,25 @@
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{3}{c}{$R_{image}$ (target: $\mathcal{C}_{img}$)} & $R_{caption}$ & \multicolumn{2}{c}{T3 Macro $F_1$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+Dataset & Model & SafeCap & PrivCap & $\Delta$ [95\% CI] & PrivCap & SafeCap & PrivCap \\
+\midrule
+\multirow{4}{*}{VISPR}
+  & Ministral-3B & 28.31 & 31.00 & $+2.69$ {\scriptsize $[+2.06, +3.34]$} & 36.62 & 39.88 & 47.50 \\
+  & Gemma-3-4B & 48.85 & 48.57 & $-0.28$ {\scriptsize $[-0.93, +0.34]$} & 41.19 & 33.39 & 43.57 \\
+  & Qwen3-VL-8B & 33.20 & 37.21 & $+4.01$ {\scriptsize $[+3.32, +4.70]$} & 38.75 & 37.06 & 43.57 \\
+  & LLaMA-3.2-11B & 57.93 & 59.63 & $+1.70$ {\scriptsize $[+0.92, +2.52]$} & 56.56 & 27.31 & 34.40 \\
+\midrule
+\multirow{4}{*}{PrivAlert}
+  & Ministral-3B & 40.81 & 41.07 & $+0.27$ {\scriptsize $[-1.72, +2.28]$} & -- & 12.66 & 11.49 \\
+  & Gemma-3-4B & 27.65 & 28.46 & $+0.81$ {\scriptsize $[-1.98, +3.44]$} & -- & 7.48 & 8.60 \\
+  & Qwen3-VL-8B & 26.44 & 29.40 & $+2.95$ {\scriptsize $[+0.42, +5.48]$} & -- & 12.15 & 11.24 \\
+  & LLaMA-3.2-11B & 60.13 & 62.01 & $+1.88$ {\scriptsize $[-1.07, +4.84]$} & -- & 10.22 & 8.32 \\
+\midrule
+\multirow{4}{*}{DIPA2}
+  & Ministral-3B & 30.83 & 38.35 & $+7.52$ {\scriptsize $[+3.61, +11.48]$} & 44.44 & 29.57 & 34.17 \\
+  & Gemma-3-4B & 30.10 & 28.40 & $-1.70$ {\scriptsize $[-5.11, +1.63]$} & 51.85 & 28.37 & 30.36 \\
+  & Qwen3-VL-8B & 41.02 & 40.05 & $-0.97$ {\scriptsize $[-4.93, +3.11]$} & 44.44 & 25.29 & 29.82 \\
+  & LLaMA-3.2-11B & 53.16 & 49.27 & $-3.88$ {\scriptsize $[-8.62, +0.74]$} & 44.44 & 27.02 & 31.22 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,76 @@
+% =====================================================================
+% NEW APPENDIX SECTION — insert directly after Appendix A
+% ("Supplementary Per-Dataset Results", \label{app:visual}) and before
+% \section{Privacy-Category Composition}. All cross-references use
+% labels, so the later appendix letters re-letter themselves.
+%
+% Uses only packages already loaded: booktabs, multirow, float,
+% tabularx (for tabular*), plus the paper's \compacttable macro.
+% =====================================================================
+
+\section{Channel-Separated Category Recall}
+\label{app:recall-split}
+
+Task~3 asks the model to name every violated taxonomy category, so its target set grows when a private caption is attached: the ground truth becomes $\mathcal{C}_{\text{priv}} = \mathcal{C}_{\text{img}} \cup \mathcal{C}_{\text{cap}}$, where $\mathcal{C}_{\text{img}}$ is the set of categories carried by the image and $\mathcal{C}_{\text{cap}} = \mathcal{C}_{\text{priv}} \setminus \mathcal{C}_{\text{img}}$ the set newly introduced by the caption. An improvement in aggregate T3 Macro F1 is therefore ambiguous: it may reflect better privacy reasoning, or merely the fact that explicitly stated caption categories are easier to name than subtle visual evidence.
+
+Table~\ref{tab:recall_split} resolves the ambiguity by applying Equation~\ref{eq:recall} separately to the two target sets, pooled over all instances. Because $\mathcal{C}_{\text{img}}$ is identical under the safe- and private-caption conditions, $R_{\text{image}}$ measures the effect of the caption on visual recognition alone, with no change in what is being asked of the model. $\Delta R_{\text{image}}$ carries a 95\% paired bootstrap confidence interval over image IDs (2,000 resamples), matching the protocol of Table~\ref{tab:t4}.
+
+Two observations follow. First, the aggregate T3 gains under private captions are not accompanied by proportional gains in visual recall: on VISPR the overall Macro F1 rises by $6.4$--$10.2$ points across the four models, while $R_{\text{image}}$ moves by only $-0.28$ to $+4.01$ points, and Gemma-3-4B gains $10.2$ points of Macro F1 with statistically flat visual recall. Second, the models recover a substantial share of the caption-introduced categories ($36.62\%$--$56.56\%$ on VISPR), which accounts for the aggregate improvement. PrivacyAlert serves as a control: its Task~3 targets are derived from Flickr tags and are identical under both caption conditions ($|\mathcal{C}_{\text{cap}}| = 0$), so only the caption text varies, and visual recall there is unchanged within noise for three of four models.
+
+Table~\ref{tab:pred_size} gives a mechanism for the small positive deltas: three of four models enlarge their prediction set when a private caption is present, which can raise $R_{\text{image}}$ without any new visual evidence being available. Gemma-3-4B on VISPR is the exception, holding its prediction set constant, and it is also the only VISPR model whose visual recall does not rise.
+
+\begin{table}[H]
+\centering
+\compacttable
+\caption{\textbf{Channel-separated category recall under T3 (\%).} The Task-3 target set is split into categories carried by the image ($\mathcal{C}_{\text{img}}$, the target set of the safe-caption condition) and categories newly introduced by the private caption ($\mathcal{C}_{\text{cap}}$); Equation~\ref{eq:recall} is then applied pooled over all instances. $R_{\text{image}}$ is scored against an identical target set in both conditions and therefore isolates the effect of the caption on visual recognition. $\Delta = R_{\text{image}}^{\text{PrivCap}} - R_{\text{image}}^{\text{SafeCap}}$, with 95\% paired bootstrap confidence intervals (2,000 resamples over image IDs). T3 Macro F1 over the \emph{combined} target set is repeated for reference. $T=0.1$, majority vote over three seeds. PrivacyAlert Task-3 targets are keyword-derived and identical in both conditions ($|\mathcal{C}_{\text{cap}}|=0$), so $R_{\text{caption}}$ is undefined (\dashcell) and the dataset acts as a control in which only the caption changes. Supports: VISPR $|\mathcal{C}_{\text{img}}|{=}13{,}785$, $|\mathcal{C}_{\text{cap}}|{=}8{,}121$ ($n{=}7{,}995$); PrivacyAlert $745$ and $0$ ($n{=}1{,}550$); DIPA2 $412$ and $27$ on the $n{=}265$ channel-annotated subset of Table~\ref{tab:t4}, which is why the DIPA2 Macro F1 values differ slightly from the $n{=}846$ column of Table~\ref{tab:detailed_eval}.}
+\label{tab:recall_split}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll ccr c cc@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{$R_{\text{image}}$ (target: $\mathcal{C}_{\text{img}}$)}}
+& \multicolumn{1}{c}{\textbf{$R_{\text{caption}}$}}
+& \multicolumn{2}{c}{\textbf{T3 Macro F1}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(l){7-8}
+\textbf{Dataset} & \textbf{Model}
+& \textbf{SafeCap} & \textbf{PrivCap} & \textbf{$\Delta$ [95\% CI]}
+& \textbf{PrivCap}
+& \textbf{SafeCap} & \textbf{PrivCap} \\
+\midrule
+\multirow{4}{*}{VISPR}
+& Ministral-3B   & 28.31 & 31.00 & $+$2.69 [$+$2.06, $+$3.34] & 36.62 & 39.88 & 47.50 \\
+& Gemma-3-4B     & 48.85 & 48.57 & $-$0.28 [$-$0.93, $+$0.34] & 41.19 & 33.39 & \textbf{43.57} \\
+& Qwen3-VL-8B    & 33.20 & 37.21 & $+$4.01 [$+$3.32, $+$4.70] & 38.75 & 37.06 & \textbf{43.57} \\
+& LLaMA-3.2-11B  & \textbf{57.93} & \textbf{59.63} & $+$1.70 [$+$0.92, $+$2.52] & \textbf{56.56} & 27.31 & 34.40 \\
+\midrule
+\multirow{4}{*}{PrivAlert}
+& Ministral-3B   & 40.81 & 41.07 & $+$0.27 [$-$1.72, $+$2.28] & \dashcell & 12.66 & 11.49 \\
+& Gemma-3-4B     & 27.65 & 28.46 & $+$0.81 [$-$1.98, $+$3.44] & \dashcell &  7.48 &  8.60 \\
+& Qwen3-VL-8B    & 26.44 & 29.40 & $+$2.95 [$+$0.42, $+$5.48] & \dashcell & 12.15 & 11.24 \\
+& LLaMA-3.2-11B  & \textbf{60.13} & \textbf{62.01} & $+$1.88 [$-$1.07, $+$4.84] & \dashcell & 10.22 &  8.32 \\
+\midrule
+\multirow{4}{*}{DIPA2}
+& Ministral-3B   & 30.83 & 38.35 & $+$7.52 [$+$3.61, $+$11.48] & 44.44 & 29.57 & \textbf{34.17} \\
+& Gemma-3-4B     & 30.10 & 28.40 & $-$1.70 [$-$5.11, $+$1.63] & \textbf{51.85} & 28.37 & 30.36 \\
+& Qwen3-VL-8B    & 41.02 & 40.05 & $-$0.97 [$-$4.93, $+$3.11] & 44.44 & 25.29 & 29.82 \\
+& LLaMA-3.2-11B  & \textbf{53.16} & \textbf{49.27} & $-$3.88 [$-$8.62, $+$0.74] & 44.44 & 27.02 & 31.22 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[H]
+\centering
+\compacttable
+\caption{\textbf{Mean number of predicted categories per image under T3.} Most models enlarge their prediction set when a private caption is attached, which is why $R_{\text{image}}$ can rise even though no new visual evidence is available. Gemma-3-4B on VISPR is the exception: its prediction set is unchanged and its visual recall is flat.}
+\label{tab:pred_size}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{VISPR}} & \multicolumn{2}{c}{\textbf{PrivacyAlert}} & \multicolumn{2}{c}{\textbf{DIPA2}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+\textbf{Model} & \textbf{SafeCap} & \textbf{PrivCap} & \textbf{SafeCap} & \textbf{PrivCap} & \textbf{SafeCap} & \textbf{PrivCap} \\
+\midrule
+Ministral-3B   & 1.41 & 1.61 & 1.39 & 1.62 & 1.38 & 1.47 \\
+Gemma-3-4B     & 2.57 & 2.55 & 2.59 & 2.52 & 1.78 & 1.51 \\
+Qwen3-VL-8B    & 1.37 & 1.81 & 1.37 & 1.93 & 1.51 & 1.63 \\
+LLaMA-3.2-11B  & 3.76 & 4.19 & 4.00 & 4.54 & 2.75 & 2.69 \\
+\bottomrule
+\end{tabular*}
+\end{table}

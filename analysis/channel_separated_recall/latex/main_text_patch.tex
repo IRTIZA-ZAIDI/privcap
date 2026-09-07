@@ -1,0 +1,38 @@
+% =====================================================================
+% MAIN-TEXT EDITS — Section 4, paragraph "Category Recognition (T3):"
+% Uses the paper's existing macros and label style. Length is matched to
+% the paragraph it replaces (4-page main-text limit).
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% EDIT 1. Add \label{eq:recall} to the existing R_image / R_caption
+%         equation, so the appendix can reference it.
+%
+%   BEFORE:
+%     \begin{equation}
+%     R_{\text{image}} = ...
+%     \end{equation}
+%
+%   AFTER:
+% ---------------------------------------------------------------------
+\begin{equation}
+\label{eq:recall}
+R_{\text{image}} = \frac{|\hat{\mathcal{C}} \cap \mathcal{C}_{\text{img}}|}{|\mathcal{C}_{\text{img}}|}, \quad R_{\text{caption}} = \frac{|\hat{\mathcal{C}} \cap \mathcal{C}_{\text{cap}}|}{|\mathcal{C}_{\text{cap}}|}
+\end{equation}
+
+% ---------------------------------------------------------------------
+% EDIT 2. REPLACE the two sentences that follow the equation
+%         ("For example, evaluating Gemma-3-4B on VISPR reveals ... can
+%         decline.") with the text below.
+% ---------------------------------------------------------------------
+Here $\mathcal{C}_{\text{img}}$ is held fixed across both caption conditions and $\mathcal{C}_{\text{cap}} = \mathcal{C}_{\text{priv}} \setminus \mathcal{C}_{\text{img}}$ contains only categories the caption newly introduces, so $R_{\text{image}}$ attributes any movement to the caption rather than to a change in the target set. Gemma-3-4B on VISPR gains $10.2$ points of T3 Macro F1 under a private caption ($33.39\% \rightarrow 43.57\%$) while its recall of the original visual categories stays flat ($48.85\% \rightarrow 48.57\%$; $\Delta = -0.28$, 95\% CI $[-0.93, +0.34]$), even as it captures $41.19\%$ of the newly introduced caption categories. The pattern holds across settings (Appendix~\ref{app:recall-split}): on VISPR, overall T3 rises by $6.4$--$10.2$ points while $R_{\text{image}}$ moves by only $-0.28$ to $+4.01$ points, and $36.62\%$--$56.56\%$ of caption-introduced categories are recovered. The gains under private captions therefore come from correctly recognizing caption-introduced categories rather than from improved recognition of the privacy content the image itself carries.
+
+% ---------------------------------------------------------------------
+% EDIT 3 (optional, one clause). The Introduction / Abstract are
+%         unaffected. If you want the finding signposted earlier, the
+%         last sentence of Section 4's opening paragraph can end with:
+%
+%   ...; a channel-separated recall analysis (Appendix~\ref{app:recall-split})
+%   shows the apparent T3 gains under private captions are target expansion,
+%   not better visual recognition.
+% ---------------------------------------------------------------------

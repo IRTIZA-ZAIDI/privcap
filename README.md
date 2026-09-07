@@ -57,6 +57,8 @@ for where the source images come from and where working data currently lives.
 │   │                                # Macro F1, per-model temperature selection)
 │   ├── paired_caption_effect_table4/  # paper-exact Table 4: T1 only, VISPR+PrivacyAlert,
 │   │                                    # Private-class recall, fixed T=0.1, paired bootstrap CIs
+│   ├── channel_separated_recall/  # T3 recall split into image-carried vs.
+│   │                                # caption-introduced categories
 │   └── caption_validation/     # LLM-judge caption-quality audit (Appendix C / Table 8)
 ├── data/
 │   ├── privcap-captions.zip    # caption release (10,391 records)
@@ -107,6 +109,15 @@ safe caption), so it directly answers: does adding a caption help or hurt a mode
 ability to recover privacy information already present in the image? It covers all
 three source datasets. See that directory's README for the full results tables and
 methodology.
+
+[analysis/channel_separated_recall/](analysis/channel_separated_recall/) answers the
+matching question for the multi-label task. Because a private caption adds its own
+categories to the T3 target set, a rise in aggregate Macro F1 is ambiguous. That
+analysis splits the target set into the categories carried by the image and the
+categories the caption newly introduces, and scores recall on each half separately,
+so the caption's effect on *visual* recognition is measured against an unchanged
+target set. See that directory's README for the results table and the paired
+bootstrap intervals.
 
 ## Reproducing the workflow
 

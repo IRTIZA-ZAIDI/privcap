@@ -1,0 +1,13 @@
+dataset,model,n_images,support_img,support_cap,R_image_safe,R_image_priv,delta,ci_low,ci_high,R_caption_priv,t3_macro_f1_safe,t3_macro_f1_priv,mean_preds_safe,mean_preds_priv,source_file
+VISPR,Ministral-3B,7995,13785,8121,28.31,31.0,2.69,2.06,3.34,36.62,39.88,47.5,1.41,1.61,mistralai_ministral-3-3b_vispr_multimodal_20260624_170215_CORRECTED.json
+VISPR,Gemma-3-4B,7995,13785,8121,48.85,48.57,-0.28,-0.93,0.34,41.19,33.39,43.57,2.57,2.55,google_gemma-3-4b_vispr_multimodal_20260629_094855_CORRECTED.json
+VISPR,Qwen3-VL-8B,7995,13785,8121,33.2,37.21,4.01,3.32,4.7,38.75,37.06,43.57,1.37,1.81,qwen_qwen3-vl-8b_vispr_multimodal_20260622_155902_CORRECTED.json
+VISPR,LLaMA-3.2-11B,7995,13785,8121,57.93,59.63,1.7,0.92,2.52,56.56,27.31,34.4,3.76,4.19,meta_llama3_2-vl-11b_vispr_multimodal_20260801_070059_CORRECTED.json
+PrivacyAlert,Ministral-3B,1550,745,0,40.81,41.07,0.27,-1.72,2.28,,12.66,11.49,1.39,1.62,mistralai_ministral-3-3b_privacyalert_multimodal_20260807_064809_all_tasks.json
+PrivacyAlert,Gemma-3-4B,1550,745,0,27.65,28.46,0.81,-1.98,3.44,,7.48,8.6,2.59,2.52,google_gemma-3-4b_privacyalert_multimodal_20260809_091539_all_tasks.json
+PrivacyAlert,Qwen3-VL-8B,1550,745,0,26.44,29.4,2.95,0.42,5.48,,12.15,11.24,1.37,1.93,qwen_qwen3-vl-8b_privacyalert_multimodal_20260801_215526_all_tasks.json
+PrivacyAlert,LLaMA-3.2-11B,1550,745,0,60.13,62.01,1.88,-1.07,4.84,,10.22,8.32,4.0,4.54,meta_llama3_2-vl-11b_privacyalert_multimodal_20260810_082052_all_tasks.json
+DIPA2,Ministral-3B,265,412,27,30.83,38.35,7.52,3.61,11.48,44.44,29.57,34.17,1.38,1.47,mistralai_ministral-3-3b_dipa2_multimodal_20260813_021101_all_tasks.json
+DIPA2,Gemma-3-4B,265,412,27,30.1,28.4,-1.7,-5.11,1.63,51.85,28.37,30.36,1.78,1.51,google_gemma-3-4b_dipa2_multimodal_20260813_000237_all_tasks.json
+DIPA2,Qwen3-VL-8B,265,412,27,41.02,40.05,-0.97,-4.93,3.11,44.44,25.29,29.82,1.51,1.63,qwen_qwen3-vl-8b_dipa2_multimodal_20260812_203503_all_tasks.json
+DIPA2,LLaMA-3.2-11B,265,412,27,53.16,49.27,-3.88,-8.62,0.74,44.44,27.02,31.22,2.75,2.69,meta_llama3-2-11b_dipa2_multimodal_20260813_045224_all_tasks.json
