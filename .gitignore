@@ -1,5 +1,5 @@
 # Raw data, result dumps, and generated stats output stay out of git —
-# they live on the Hugging Face dataset repo (see docs/data_sources.md)
+# they live on the Hugging Face dataset repo (see data/data_sources.md)
 # or get written to a local ./out directory by scripts/dataset_stats/.
 *.zip
 *.tar
@@ -21,3 +21,6 @@ __pycache__/
 # so reviewers get everything from one anonymous link (13 MB, well under
 # GitHub limits). Listed last so it overrides *.zip and data/* above.
 !data/privcap-captions.zip
+
+# Documentation now lives alongside the release in data/.
+!data/*.md

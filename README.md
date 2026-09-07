@@ -15,7 +15,7 @@ disclosure to the image, the caption, or both.
 The benchmark is built from accessible images in [VISPR](https://github.com/orekondy/vispr),
 PrivacyAlert, and DIPA2. Fine-grained source and caption labels are mapped to
 a shared 14-category privacy taxonomy for evaluation. See
-[docs/dataset_stats.md](docs/dataset_stats.md) for the full breakdown.
+[data/dataset_stats.md](data/dataset_stats.md) for the full breakdown.
 
 ## What's in this repo
 
@@ -25,7 +25,7 @@ notebooks, and analysis scripts, plus the image-only evaluation results
 multi-gigabyte multimodal evaluation result files. Those are hosted on the
 **Hugging Face dataset repo** (link pending publication) so they can be
 browsed, versioned, and loaded directly with `datasets.load_dataset()`
-instead of bloating this git history. See [docs/data_sources.md](docs/data_sources.md)
+instead of bloating this git history. See [data/data_sources.md](data/data_sources.md)
 for where the source images come from and where working data currently lives.
 
 ```text
@@ -58,9 +58,10 @@ for where the source images come from and where working data currently lives.
 │   ├── paired_caption_effect_table4/  # paper-exact Table 4: T1 only, VISPR+PrivacyAlert,
 │   │                                    # Private-class recall, fixed T=0.1, paired bootstrap CIs
 │   └── caption_validation/     # LLM-judge caption-quality audit (Appendix C / Table 8)
-├── docs/
+├── data/
+│   ├── privcap-captions.zip    # caption release (10,391 records)
 │   ├── dataset_stats.md        # benchmark summary tables
-│   └── data_sources.md         # where the source datasets and working data live
+│   └── data_sources.md         # where the source datasets live
 └── README.md
 ```
 
@@ -113,7 +114,7 @@ methodology.
 
 Request or download VISPR, PrivacyAlert, and DIPA2 from their official
 sources and follow their licenses and access conditions. Source images are
-not redistributed by this repository. See [docs/data_sources.md](docs/data_sources.md).
+not redistributed by this repository. See [data/data_sources.md](data/data_sources.md).
 
 ### 2. Generate caption pairs
 
@@ -143,7 +144,7 @@ python scripts/dataset_stats/compute_result_stats.py \
   --out-dir ./out
 ```
 
-See [docs/dataset_stats.md](docs/dataset_stats.md) for what this produces and
+See [data/dataset_stats.md](data/dataset_stats.md) for what this produces and
 the current summary numbers.
 
 ## Hardware and software
