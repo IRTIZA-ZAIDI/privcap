@@ -9,10 +9,15 @@
 *.npy
 *.pt
 *.ckpt
-data/
+data/*
 out/
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# Exception: the anonymised caption release is distributed with the repo
+# so reviewers get everything from one anonymous link (13 MB, well under
+# GitHub limits). Listed last so it overrides *.zip and data/* above.
+!data/privcap-captions.zip

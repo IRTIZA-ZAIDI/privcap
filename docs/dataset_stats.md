@@ -11,12 +11,17 @@ page holds the lightweight, browsable summary.
 |---|---:|---:|---:|---:|---:|
 | VISPR | 7,995 | 4,993 | 3,002 | 7,995 | 7,995 |
 | PrivacyAlert | 1,550 | 366 | 1,184 | 1,550 | 1,550 |
-| DIPA2 | 853 | 853 | 0 | 853 | 853 |
-| **Total** | **10,398** | **6,212** | **4,186** | **10,398** | **10,398** |
+| DIPA2 | 846 | 846 | 0 | 846 | 846 |
+| **Total** | **10,391** | **6,205** | **4,186** | **10,391** | **10,391** |
 
-The complete caption corpus contains 20,796 captions. DIPA2 generation covers
-853 images; the reported evaluation uses the 265-image unanimous-agreement
+The complete caption corpus contains 20,782 captions. DIPA2 generation covers
+846 images; the reported evaluation uses the 265-image unanimous-agreement
 subset.
+
+> **Pending recomputation.** The DIPA2 columns in the category table below were
+> computed over 853 images and have not yet been re-derived for the 846 shipped
+> in the caption release. Re-run `scripts/dataset_stats/` before citing them.
+> The 265-image evaluation subset also needs re-confirming against 846.
 
 ## Privacy-category composition by modality
 
