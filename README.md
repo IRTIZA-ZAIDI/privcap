@@ -1,5 +1,7 @@
 # PRIVCAP
 
+**Project website:** [https://irtiza-zaidi.github.io/privcap/](https://irtiza-zaidi.github.io/privcap/)
+
 PRIVCAP is a benchmark for studying privacy detection in vision-language
 models (VLMs). It pairs each real-world image with two matched, first-person
 social-media-style captions:
