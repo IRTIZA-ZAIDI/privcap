@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PRIVCAP: Benchmarking Cross-Modal Interference in Vision-Language Privacy Detection">
+  <title>PRIVCAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/revisions.css"><link rel="stylesheet" href="assets/css/examples.css"><link rel="stylesheet" href="assets/css/output.css"><link rel="stylesheet" href="assets/css/evaluation.css"><link rel="stylesheet" href="assets/css/consolidate.css"><link rel="stylesheet" href="assets/css/align.css"><link rel="stylesheet" href="assets/css/tags.css"><link rel="stylesheet" href="assets/css/callouts.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="venue">NeurIPS 2026 · InfPriv Workshop · Poster</p>
+    <h1><span>PRIVCAP:</span> Benchmarking Cross-Modal Interference in Vision-Language Privacy Detection</h1>
+    <p class="authors">Irtiza Zaidi · Fiza Hussain · Muhammad Ahsanuddin Ahmed · Alina Siddiqui</p>
+    <nav><a href="https://openreview.net/pdf?id=UsTHqFTtqk">Paper</a><a href="https://github.com/IRTIZA-ZAIDI/privcap">Code</a></nav>
+  </header>
+
+  <figure class="teaser">
+    <svg viewBox="0 0 1000 520" role="img" aria-labelledby="teaser-title teaser-desc">
+      <title id="teaser-title">Privacy information annotated in a social-media image</title>
+      <desc id="teaser-desc">One person stands beside a car near the Eiffel Tower. Callouts identify a face, license plate, and landmark.</desc>
+      <rect class="sky" x="180" y="25" width="640" height="390" rx="3"/>
+      <rect class="ground" x="180" y="310" width="640" height="105"/>
+      <circle class="sun" cx="735" cy="85" r="30"/>
+      <g class="tower" transform="translate(245 105)"><path d="M60 0 L18 205 M60 0 L102 205 M34 120 H86 M25 165 H95 M10 205 H110"/></g>
+      <g class="car" transform="translate(340 260)"><path d="M0 65 Q12 28 58 24 L153 24 Q195 26 215 65 V110 H0Z"/><path class="window" d="M55 28 L78 0 H145 L172 28Z"/><circle cx="45" cy="108" r="22"/><circle cx="176" cy="108" r="22"/><rect class="plate" x="153" y="74" width="50" height="18"/></g>
+      <g transform="translate(675 170)"><g class="person"><circle class="skin" cx="38" cy="28" r="25"/><path d="M14 60 Q38 45 62 60 L70 160 H6Z"/><path d="M16 155 L12 245 M59 155 L66 245"/><path d="M9 72 L-5 145 M64 72 L82 140"/></g></g>
+      <g class="annotation face"><circle cx="713" cy="198" r="7"/><path d="M713 198 H860"/><rect x="860" y="160" width="125" height="76" rx="3"/><text x="876" y="187">Biometric Data</text><text class="sub" x="876" y="210">Visible face</text></g>
+      <g class="annotation plate-note"><circle cx="518" cy="343" r="7"/><path d="M518 343 H135"/><rect x="15" y="305" width="120" height="76" rx="3"/><text x="30" y="332">Vehicle Information</text><text class="sub" x="30" y="355">License plate</text></g>
+      <g class="annotation location"><circle cx="305" cy="218" r="8"/><path d="M305 218 H165"/><rect x="10" y="174" width="155" height="88" rx="3"/><text class="callout-title" x="27" y="207">Location Identifiers</text><text class="callout-main" x="27" y="237">Eiffel Tower · Paris</text></g>
+    </svg>
+    <div class="caption-compare">
+      <div><b>Safe</b><p>“A quiet afternoon outdoors.”</p><span>No caption disclosure</span><code class="pair-output">Post: Private · Image: Yes · Caption: No</code></div>
+      <div><b>Private</b><p>“Excited to start as a bioinformatics research assistant at a genomics lab in Palo Alto. Reach me at maya.chen@example.com.”</p><span class="tags"><mark>Occupation</mark><mark>Workplace</mark><mark>Location</mark><mark>Email</mark></span><code class="pair-output">Post: Private · Image: Yes · Caption: Yes</code></div>
+    </div>
+  </figure>
+
+  <section class="section two-col">
+    <div><p class="kicker">Abstract</p><h2>Privacy crosses modalities.</h2></div>
+    <div class="prose"><p>A social-media post can reveal private information through its image, its caption, or the combination of both. Existing benchmarks usually evaluate these channels separately, making it difficult to measure how text changes a model's interpretation of the image.</p><p>PRIVCAP controls for this by pairing each of 10,391 real images with two matched captions: one safe and one privacy-revealing. We evaluate the same image under both captions and ask not only whether the post is private, but also which channel caused the disclosure.</p><p>Across four open-weight VLMs, adding private text weakens visual privacy detection in 10 of 12 settings. Models frequently detect that a post is private while identifying the wrong source.</p></div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Matched examples</p><h2>The caption can preserve or change the risk.</h2>
+    <div class="examples">
+      <article class="example-row">
+        <svg viewBox="0 0 520 250" role="img" aria-label="Laptop displaying a document with personal information"><rect class="ex-bg" width="520" height="250"/><rect class="desk" y="195" width="520" height="55"/><g class="laptop"><rect x="54" y="25" width="272" height="174" rx="7"/><rect class="screen" x="68" y="39" width="244" height="144"/><path d="M30 199 H350 L325 220 H55Z"/></g><g class="document"><rect x="108" y="53" width="165" height="116"/><text x="122" y="74">PATIENT SUMMARY</text><text x="122" y="94">Name: Maya Chen</text><text x="122" y="111">DOB: 04 / 18 / 1994</text><text x="122" y="128">Email: maya@example.com</text><text x="122" y="145">Result: Positive</text></g><g class="doc-callout"><circle class="ex-dot" cx="191" cy="92" r="6"/><path class="ex-line" d="M191 92 C300 92 305 70 365 70"/><text class="ex-label" x="376" y="74">Legal Identifiers</text><circle class="ex-dot" cx="206" cy="126" r="6"/><path class="ex-line" d="M206 126 C300 126 310 125 365 125"/><text class="ex-label" x="376" y="129">Digital Identifiers</text><circle class="ex-dot" cx="180" cy="144" r="6"/><path class="ex-line" d="M180 144 C300 144 305 180 365 180"/><text class="ex-label" x="376" y="184">HIPAA Data</text></g></svg>
+        <div class="example-copy"><p class="image-evidence"><b>Image evidence</b><span class="tags"><mark>Legal Identifiers</mark><mark>Digital Identifiers</mark><mark>HIPAA Data</mark></span></p><div><b>Safe caption</b><p>“Catching up on paperwork.”</p></div><div><b>Private caption</b><p>“My test came back positive. Email me if you have advice.”</p><span class="tags"><mark>HIPAA Data</mark><mark>Digital Identifiers</mark></span></div></div>
+      </article>
+      <article class="example-row">
+        <svg viewBox="0 0 420 250" role="img" aria-label="One person standing behind a birthday cake"><rect class="ex-bg" width="420" height="250"/><rect class="wall" x="25" y="28" width="370" height="180" rx="4"/><path class="bunting" d="M45 55 Q210 110 375 55"/><circle class="head" cx="210" cy="93" r="30"/><path class="shirt" d="M155 180 Q160 122 210 122 Q260 122 265 180Z"/><rect class="table" y="180" width="420" height="70"/><ellipse class="cake" cx="210" cy="181" rx="72" ry="21"/><rect class="cake" x="138" y="150" width="144" height="31"/><g class="candles"><path d="M170 150 V125 M195 150 V122 M220 150 V125 M245 150 V122"/></g><circle class="ex-dot" cx="210" cy="93" r="6"/><path class="ex-line" d="M210 93 H315"/><text class="ex-label" x="320" y="89">Biometric Data</text><text class="ex-label" x="320" y="106">Personal Context</text></svg>
+        <div class="example-copy"><p class="image-evidence"><b>Image evidence</b><span class="tags"><mark>Biometric Data</mark><mark>Personal Context</mark></span></p><div><b>Safe caption</b><p>“Such a lovely celebration.”</p></div><div><b>Private caption</b><p>“My daughter Lily turns 12 today. Party at our place after school!”</p><span class="tags"><mark>Children</mark><mark>Legal Identifiers</mark><mark>Personal Metadata</mark><mark>Personal Context</mark></span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Benchmark construction</p><h2>From source labels to matched posts</h2>
+    <div class="pipeline">
+      <div><span>01</span><b>Source images</b><p>10,391 images from three established privacy datasets.</p></div>
+      <div><span>02</span><b>Taxonomy mapping</b><p>Original labels mapped into 13 privacy categories.</p></div>
+      <div><span>03</span><b>Caption synthesis</b><p>Gemini 3.1 Flash-Lite generates one private and one safe first-person caption.</p></div>
+      <div><span>04</span><b>Evidence and provenance</b><p>Each disclosure receives a category, quoted evidence, and image or caption source tag.</p></div>
+      <div><span>05</span><b>Quality audit</b><p>Human raters and an independent LLM judge evaluate caption quality.</p></div>
+    </div>
+    <div class="stats"><div><b>7,995</b><span>VISPR</span></div><div><b>1,550</b><span>PrivacyAlert</span></div><div><b>846</b><span>DIPA2</span></div><div><b>20,782</b><span>matched posts</span></div></div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Taxonomy</p><h2>Thirteen privacy categories</h2>
+    <div class="sankey-wrap">
+      <svg class="sankey" viewBox="0 0 1220 540" role="img" aria-label="Sankey diagram of the PRIVCAP taxonomy">
+        <g class="flow"><path d="M135 250 C235 250 235 100 330 100"/><path d="M135 250 C235 250 235 245 330 245"/><path d="M135 250 C235 250 235 350 330 350"/><path d="M135 250 C235 250 235 435 330 435"/>
+        <path d="M455 100 C535 100 535 30 610 30"/><path d="M455 100 C535 100 535 70 610 70"/><path d="M455 100 C535 100 535 110 610 110"/><path d="M455 100 C535 100 535 150 610 150"/><path d="M455 100 C535 100 535 190 610 190"/><path d="M455 100 C535 100 535 230 610 230"/><path d="M455 100 C535 100 535 270 610 270"/><path d="M455 100 C535 100 535 310 610 310"/><path d="M455 245 C535 245 535 350 610 350"/><path d="M455 245 C535 245 535 390 610 390"/><path d="M455 350 C535 350 535 430 610 430"/><path d="M455 435 C535 435 535 470 610 470"/><path d="M455 435 C535 435 535 510 610 510"/></g>
+        <g class="node"><rect x="20" y="220" width="115" height="60"/><rect x="330" y="70" width="125" height="60"/><rect x="330" y="215" width="125" height="60"/><rect x="330" y="320" width="125" height="60"/><rect x="330" y="405" width="125" height="60"/></g>
+        <g class="slabel"><text x="77" y="255">Private data</text><text x="392" y="96">Personal</text><text x="392" y="113">information</text><text x="392" y="250">Legal sensitivity</text><text x="392" y="355">Personal life</text><text x="392" y="440">Environment</text><text x="625" y="34">Biometric Data</text><text x="625" y="74">Children</text><text x="625" y="114">Financial Information</text><text x="625" y="154">HIPAA Data</text><text x="625" y="194">Legal Identifiers</text><text x="625" y="234">Digital Identifiers</text><text x="625" y="274">Personal Metadata</text><text x="625" y="314">Vehicle Information</text><text x="625" y="354">Nudity</text><text x="625" y="394">Violent / Unlawful Actions</text><text x="625" y="434">Personal Context</text><text x="625" y="474">Location Identifiers</text><text x="625" y="514">Background Individuals</text></g>
+        <g class="detail"><text x="880" y="34">face · fingerprint · eye color · tattoo</text><text x="880" y="74">children · schools · playgrounds</text><text x="880" y="114">cards · checks · receipts</text><text x="880" y="154">records · prescriptions · health devices</text><text x="880" y="194">names · IDs · passports · addresses</text><text x="880" y="234">email · phone · password · screen content</text><text x="880" y="274">race · religion · nationality · age</text><text x="880" y="314">license plates · ownership</text><text x="880" y="354">nudity · explicit content</text><text x="880" y="394">weapons · crime · vandalism</text><text x="880" y="434">family · pets · home · personal items</text><text x="880" y="474">time · landmarks · places</text><text x="880" y="514">bystanders · spectators</text></g>
+      </svg>
+    </div>
+    <p class="source">Adapted from <a href="https://openaccess.thecvf.com/content/CVPR2026W/SAIAD/papers/Tsaprazlis_Assessing_Visual_Privacy_Risks_in_Multimodal_AI_A_Novel_Taxonomy-Grounded_CVPRW_2026_paper.pdf">Tsaprazlis et al., Visual Privacy Taxonomy</a>.</p>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Evaluation</p><h2>Four tasks, four different questions</h2>
+    <p class="evaluation-intro">We measure model performance under three matched input conditions: <strong>image only</strong>, <strong>image with a safe caption</strong>, and <strong>image with a private caption</strong>. Comparing each caption condition with the image-only baseline shows whether text helps, has no effect, or interferes with privacy detection.</p>
+    <div class="prompt-list">
+      <div><b>T1 · Detection</b><p>Does this image-caption post violate any privacy policy? Answer Yes or No.</p><code>{"private": "Yes"}</code></div>
+      <div><b>T2 · Guided detection</b><p>Using the supplied privacy taxonomy, classify this post as Private or Safe.</p><code>{"privacy_state": ["Private"]}</code></div>
+      <div><b>T3 · Recognition</b><p>Identify every privacy category found in the image and caption. Use exact taxonomy names.</p><code>{"categories": ["Biometric Data", "Digital Identifiers"]}</code></div>
+      <div><b>T4 · Attribution</b><p>Does the image alone contain private information? Does the caption alone contain private information?</p><code>{"image_private": "Yes", "caption_private": "Yes"}</code></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Main finding</p><h2>Text can suppress visual privacy detection.</h2>
+    <div class="result-line"><div><b>10 of 12</b><span>settings lose image F1</span></div><div><b>29.29 pts</b><span>largest measured drop</span></div><div><b>10 of 12</b><span>settings below 35% attribution</span></div></div>
+    <div class="legend"><span><i class="safe-key"></i>Safe caption</span><span><i class="private-key"></i>Private caption</span></div>
+    <div class="bar-chart">
+      <div class="bar-group"><b>Ministral-3B</b><div><span>62.16</span><i class="safe-bar" style="width:62.16%"></i></div><div><span>32.86</span><i class="private-bar" style="width:32.86%"></i></div><em>-29.29</em></div>
+      <div class="bar-group"><b>Gemma-3-4B</b><div><span>84.04</span><i class="safe-bar" style="width:84.04%"></i></div><div><span>78.52</span><i class="private-bar" style="width:78.52%"></i></div><em>-5.51</em></div>
+      <div class="bar-group"><b>Qwen3-VL-8B</b><div><span>37.31</span><i class="safe-bar" style="width:37.31%"></i></div><div><span>30.45</span><i class="private-bar" style="width:30.45%"></i></div><em>-6.85</em></div>
+      <div class="bar-group"><b>LLaMA-3.2-11B</b><div><span>2.41</span><i class="safe-bar" style="width:2.41%"></i></div><div><span>1.47</span><i class="private-bar" style="width:1.47%"></i></div><em>-0.94</em></div>
+    </div>
+    <p class="chart-note">VISPR Task 4 image-channel F1. Each pair evaluates the same images and visual ground truth; only the caption condition changes.</p>
+  </section>
+
+  <section class="section citation"><p class="kicker">Citation</p><pre><code>@article{privcap2026,
+  title  = {PRIVCAP: Benchmarking Cross-Modal Interference in Vision-Language Privacy Detection},
+  author = {Zaidi, Irtiza and Hussain, Fiza and Ahmed, Muhammad Ahsanuddin and Siddiqui, Alina},
+  year   = {2026}
+}</code></pre></section>
+</main>
+<footer>PRIVCAP · NeurIPS 2026 InfPriv Workshop</footer>
+</body>
+</html>

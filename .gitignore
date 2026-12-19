@@ -24,3 +24,7 @@ __pycache__/
 
 # Documentation now lives alongside the release in data/.
 !data/*.md
+# Local paper and website review artifacts
+paper_pdf/
+tmp/
+assets/annotated-post.png
